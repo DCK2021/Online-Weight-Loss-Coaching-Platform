@@ -1,0 +1,25 @@
+# ============================================================
+# Render Blueprint — Static Site
+# https://docs.render.com/blueprint-spec
+# ============================================================
+
+services:
+  - type: web
+    name: owlcp
+    runtime: static
+    buildCommand: echo "No build step needed — pure HTML/CSS/JS"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

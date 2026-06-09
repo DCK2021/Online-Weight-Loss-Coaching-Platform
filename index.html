@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWLCP — AI-Powered Online Weight Loss Coaching Platform</title>
+  <meta name="description" content="A research-grade online weight loss coaching platform integrating UTAUT2, SREBQ, GAD-2, PHQ-2 assessments with SEM-based construct validity analysis for AI-assisted coaching." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- Animated Background Particles -->
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- ============================================================
+       LANDING PAGE
+       ============================================================ -->
+  <div id="landing-page" class="landing-page">
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Research-Grade Platform
+        </div>
+        <h1>AI-Powered Weight Loss Coaching</h1>
+        <p class="hero-subtitle">
+          Personalised coaching through validated psychometric assessments — UTAUT2, SREBQ, GAD-2, PHQ-2 — with Structural Equation Modeling for rigorous construct validity analysis.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btn-start-journey" onclick="App.showAuthModal('register')">
+            🚀 Start Your Journey
+          </button>
+          <button class="btn btn-secondary" id="btn-research-login" onclick="App.showAuthModal('login')">
+            📊 Research Dashboard
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="features-strip" id="features-strip">
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <h3>AI Coach</h3>
+        <p>Personalised advice engine adapting to your eating behaviours and mental health profile</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📋</span>
+        <h3>Validated Instruments</h3>
+        <p>UTAUT2, SREBQ, GAD-2 & PHQ-2 assessments adapted for AI-assisted weight management</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📐</span>
+        <h3>SEM Analysis</h3>
+        <p>9-construct measurement model with CFA, normality checks, and Fornell-Larcker validation</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔬</span>
+        <h3>Research Grade</h3>
+        <p>Publication-ready statistics with model fit indices (CFI, RMSEA, SRMR) and path diagrams</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       AUTH MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal" style="position:relative;">
+      <button class="modal-close" onclick="App.closeAuthModal()">✕</button>
+
+      <!-- Register Form -->
+      <div id="register-form">
+        <div class="modal-header">
+          <h2>Join OWLCP</h2>
+          <p>Create your participant profile to begin</p>
+        </div>
+        <form onsubmit="App.handleRegister(event)">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-age">Age</label>
+              <input type="number" id="reg-age" min="18" max="99" placeholder="Age" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-gender">Gender</label>
+              <select id="reg-gender" required>
+                <option value="">Select...</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="non-binary">Non-binary</option>
+                <option value="prefer-not">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-experience">Experience with weight loss apps</label>
+            <select id="reg-experience" required>
+              <option value="">Select...</option>
+              <option value="none">None — First time</option>
+              <option value="beginner">Beginner — Used briefly</option>
+              <option value="moderate">Moderate — Regular user</option>
+              <option value="experienced">Experienced — Daily user</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-current-weight">Current Weight (kg)</label>
+              <input type="number" id="reg-current-weight" min="30" max="300" step="0.1" placeholder="e.g., 85" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-target-weight">Target Weight (kg)</label>
+              <input type="number" id="reg-target-weight" min="30" max="200" step="0.1" placeholder="e.g., 72" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="btn-register-submit">Create Profile & Begin →</button>
+          <p class="text-center text-sm text-muted mt-md">
+            Already have a profile?
+            <a href="#" onclick="App.showAuthModal('login'); return false;">Sign in here</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form" class="hidden">
+        <div class="modal-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue your coaching journey</p>
+        </div>
+        <form onsubmit="App.handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required />
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="btn-login-submit">Sign In →</button>
+          <p class="text-center text-sm text-muted mt-md">
+            New participant?
+            <a href="#" onclick="App.showAuthModal('register'); return false;">Register here</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       APP LAYOUT (Post-Login)
+       ============================================================ -->
+  <div id="app-layout" class="app-layout hidden">
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="App.toggleSidebar()">☰</button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🦉</div>
+        <span class="brand-text">OWLCP</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-view="dashboard" onclick="App.navigate('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+        <div class="nav-item" data-view="coach" onclick="App.navigate('coach')">
+          <span class="nav-icon">🤖</span> AI Coach
+        </div>
+        <div class="nav-item" data-view="assessments" onclick="App.navigate('assessments')">
+          <span class="nav-icon">📋</span> Assessments
+        </div>
+        <div class="nav-item" data-view="analysis" onclick="App.navigate('analysis')">
+          <span class="nav-icon">📐</span> SEM Analysis
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">P</div>
+          <div>
+            <div class="user-name" id="user-display-name">Participant</div>
+            <div class="user-role">Participant</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- ==================== DASHBOARD VIEW ==================== -->
+      <div id="view-dashboard" class="view active">
+        <div class="page-header">
+          <h2>Dashboard</h2>
+          <p>Welcome back — here's your coaching overview</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-grid" id="dashboard-stats">
+          <div class="stat-card">
+            <div class="stat-icon green">🎯</div>
+            <span class="stat-label">Weight Goal Progress</span>
+            <span class="stat-value" id="stat-goal-progress">0%</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">📋</div>
+            <span class="stat-label">Assessments Completed</span>
+            <span class="stat-value" id="stat-assessments">0/4</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">💬</div>
+            <span class="stat-label">Coaching Sessions</span>
+            <span class="stat-value" id="stat-sessions">0</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">⚡</div>
+            <span class="stat-label">Engagement Score</span>
+            <span class="stat-value" id="stat-engagement">--</span>
+          </div>
+        </div>
+
+        <!-- Dashboard Content Row -->
+        <div class="dashboard-row">
+          <!-- Recent Activity -->
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>Recent Activity</h3>
+            </div>
+            <div id="recent-activity">
+              <p class="text-muted text-sm">Complete your first assessment to see activity here.</p>
+            </div>
+          </div>
+          <!-- Quick Actions -->
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <button class="btn btn-secondary w-full" onclick="App.navigate('coach')">💬 Start Coaching Session</button>
+              <button class="btn btn-secondary w-full" onclick="App.navigate('assessments')">📋 Take an Assessment</button>
+              <button class="btn btn-secondary w-full" onclick="App.navigate('analysis')">📐 View SEM Analysis</button>
+              <button class="btn btn-secondary w-full" onclick="App.generateDemoData()">🧪 Load Demo Data (200 responses)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== AI COACH VIEW ==================== -->
+      <div id="view-coach" class="view">
+        <div class="page-header">
+          <h2>AI Weight Loss Coach</h2>
+          <p>Personalised guidance based on your assessment profile</p>
+        </div>
+        <div class="chat-container" id="chat-container">
+          <div class="chat-header">
+            <div class="coach-avatar">🦉</div>
+            <div>
+              <div class="coach-name">OWLCP Coach</div>
+              <div class="coach-status"><span class="online-dot"></span> Online</div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <!-- Messages populated by ai-coach.js -->
+          </div>
+          <div class="quick-actions" id="quick-actions">
+            <button class="quick-action-chip" onclick="AICoach.quickAction('nutrition')">🥗 Nutrition tips</button>
+            <button class="quick-action-chip" onclick="AICoach.quickAction('exercise')">🏃 Exercise plan</button>
+            <button class="quick-action-chip" onclick="AICoach.quickAction('motivation')">💪 Motivation</button>
+            <button class="quick-action-chip" onclick="AICoach.quickAction('progress')">📈 My progress</button>
+            <button class="quick-action-chip" onclick="AICoach.quickAction('mindfulness')">🧘 Mindful eating</button>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter') AICoach.sendMessage()" />
+            <button class="send-btn" id="chat-send-btn" onclick="AICoach.sendMessage()">➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ASSESSMENTS VIEW ==================== -->
+      <div id="view-assessments" class="view">
+        <div class="page-header">
+          <h2>Research Assessments</h2>
+          <p>Complete validated instruments adapted for AI-assisted weight loss coaching</p>
+        </div>
+
+        <!-- Assessment Hub (instrument selector) -->
+        <div id="assessment-hub">
+          <div class="assessment-grid">
+            <!-- UTAUT2 -->
+            <div class="assessment-card" onclick="SurveyEngine.start('utaut2')" id="assess-card-utaut2">
+              <div class="assess-status"><span class="assess-status-dot incomplete" id="status-utaut2"></span></div>
+              <span class="assess-icon">🔬</span>
+              <h4>UTAUT2</h4>
+              <p>Unified Theory of Acceptance and Use of Technology 2 — Technology acceptance for AI coaching</p>
+              <div class="assess-meta">
+                <span>📝 28 items</span>
+                <span>⏱ ~8 min</span>
+                <span>📊 7-point Likert</span>
+              </div>
+            </div>
+            <!-- SREBQ -->
+            <div class="assessment-card" onclick="SurveyEngine.start('srebq')" id="assess-card-srebq">
+              <div class="assess-status"><span class="assess-status-dot incomplete" id="status-srebq"></span></div>
+              <span class="assess-icon">🍽️</span>
+              <h4>SREBQ</h4>
+              <p>Self-Regulation of Eating Behaviour Questionnaire — Eating self-regulation capacity</p>
+              <div class="assess-meta">
+                <span>📝 5 items</span>
+                <span>⏱ ~2 min</span>
+                <span>📊 5-point Likert</span>
+              </div>
+            </div>
+            <!-- GAD-2 -->
+            <div class="assessment-card" onclick="SurveyEngine.start('gad2')" id="assess-card-gad2">
+              <div class="assess-status"><span class="assess-status-dot incomplete" id="status-gad2"></span></div>
+              <span class="assess-icon">😰</span>
+              <h4>GAD-2</h4>
+              <p>Generalised Anxiety Disorder 2 — Ultra-brief anxiety screening (Kroenke et al., 2007)</p>
+              <div class="assess-meta">
+                <span>📝 2 items</span>
+                <span>⏱ ~1 min</span>
+                <span>📊 0–3 scale</span>
+              </div>
+            </div>
+            <!-- PHQ-2 -->
+            <div class="assessment-card" onclick="SurveyEngine.start('phq2')" id="assess-card-phq2">
+              <div class="assess-status"><span class="assess-status-dot incomplete" id="status-phq2"></span></div>
+              <span class="assess-icon">😔</span>
+              <h4>PHQ-2</h4>
+              <p>Patient Health Questionnaire 2 — Ultra-brief depression screening (Kroenke et al., 2003)</p>
+              <div class="assess-meta">
+                <span>📝 2 items</span>
+                <span>⏱ ~1 min</span>
+                <span>📊 0–3 scale</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Survey Active Area (hidden until a survey is started) -->
+        <div id="survey-active-area" class="hidden">
+          <div class="survey-container">
+            <div class="survey-progress">
+              <div class="survey-progress-info">
+                <span class="progress-label" id="survey-section-label">UTAUT2 — Performance Expectancy</span>
+                <span class="progress-count" id="survey-progress-count">1 / 28</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="survey-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="survey-section-badge" id="survey-badge">UTAUT2</div>
+            <div class="survey-question-card" id="survey-question-card">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="survey-nav">
+              <button class="btn btn-secondary" id="survey-prev-btn" onclick="SurveyEngine.prev()">← Previous</button>
+              <button class="btn btn-primary" id="survey-next-btn" onclick="SurveyEngine.next()">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Survey Results Area -->
+        <div id="survey-results-area" class="hidden">
+          <div class="survey-container survey-results" id="survey-results-content">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SEM ANALYSIS VIEW ==================== -->
+      <div id="view-analysis" class="view">
+        <div class="page-header">
+          <h2>Structural Equation Modeling</h2>
+          <p>Measurement model analysis with 9 latent constructs — Skewness &lt;|2|, Kurtosis &lt;|7|</p>
+        </div>
+
+        <!-- SEM Tabs -->
+        <div class="sem-tabs" id="sem-tabs">
+          <div class="sem-tab active" data-panel="normality" onclick="App.switchSemTab('normality')">Normality</div>
+          <div class="sem-tab" data-panel="reliability" onclick="App.switchSemTab('reliability')">Reliability</div>
+          <div class="sem-tab" data-panel="validity" onclick="App.switchSemTab('validity')">Construct Validity</div>
+          <div class="sem-tab" data-panel="fit" onclick="App.switchSemTab('fit')">Model Fit</div>
+          <div class="sem-tab" data-panel="path" onclick="App.switchSemTab('path')">Path Diagram</div>
+        </div>
+
+        <!-- Panel: Normality Assessment -->
+        <div id="panel-normality" class="sem-panel active">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>📊 Normality Assessment — Skewness & Kurtosis</h3>
+              <div>
+                <span class="badge-pass" style="margin-right:8px">Skewness &lt; |2|</span>
+                <span class="badge-pass">Kurtosis &lt; |7|</span>
+              </div>
+            </div>
+            <div id="normality-table-container">
+              <div class="loading-overlay">
+                <div class="spinner"></div>
+                <span>Load demo data or complete assessments to view normality analysis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Reliability -->
+        <div id="panel-reliability" class="sem-panel">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>🔒 Reliability Analysis — Cronbach's α & Composite Reliability</h3>
+              <span class="badge-pass">CR &gt; 0.70</span>
+            </div>
+            <div id="reliability-table-container">
+              <div class="loading-overlay">
+                <div class="spinner"></div>
+                <span>Load demo data to view reliability metrics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Construct Validity -->
+        <div id="panel-validity" class="sem-panel">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>✅ Construct Validity — AVE & Fornell-Larcker Criterion</h3>
+              <span class="badge-pass">AVE &gt; 0.50</span>
+            </div>
+            <div id="validity-container">
+              <div class="loading-overlay">
+                <div class="spinner"></div>
+                <span>Load demo data to view construct validity analysis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Model Fit -->
+        <div id="panel-fit" class="sem-panel">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>📏 Model Fit Indices</h3>
+            </div>
+            <div id="fit-indices-container">
+              <div class="loading-overlay">
+                <div class="spinner"></div>
+                <span>Load demo data to view model fit indices</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Path Diagram -->
+        <div id="panel-path" class="sem-panel">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <h3>🔗 Structural Path Diagram — 9 Latent Constructs</h3>
+              <button class="btn btn-sm btn-secondary" onclick="SEMVisualizer.exportSVG()">📥 Export SVG</button>
+            </div>
+            <div class="path-diagram-container" id="path-diagram-container">
+              <div class="loading-overlay" id="path-diagram-loading">
+                <div class="spinner"></div>
+                <span>Load demo data to view the structural path diagram</span>
+              </div>
+            </div>
+            <div class="path-tooltip" id="path-tooltip"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="survey-engine.js"></script>
+  <script src="ai-coach.js"></script>
+  <script src="sem-analysis.js"></script>
+  <script src="sem-visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
